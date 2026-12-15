@@ -1,10 +1,10 @@
-let items = [
-	"Сделать проектную работу",
-	"Полить цветы",
-	"Пройти туториал по Реакту",
-	"Сделать фронт для своего проекта",
-	"Прогуляться по улице в солнечный день",
-	"Помыть посуду",
+const items = [
+  "Сделать проектную работу",
+  "Полить цветы",
+  "Пройти туториал по Реакту",
+  "Сделать фронт для своего проекта",
+  "Прогуляться по улице в солнечный день",
+  "Помыть посуду",
 ];
 
 const listElement = document.querySelector(".to-do__list");
@@ -72,9 +72,8 @@ function saveTasks(tasks) {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-items = loadTasks();
-
-items.forEach((item) => {
+let allItems = loadTasks();
+allItems.forEach(function (item) {
   listElement.append(createItem(item));
 });
 
@@ -82,13 +81,10 @@ formElement.addEventListener("submit", (evt) => {
   evt.preventDefault();
 
   const text = inputElement.value.trim();
-
   if (text) {
     listElement.prepend(createItem(text));
-
-    items = getTasksFromDOM();
-    saveTasks(items);
-
+    allItems = getTasksFromDOM();
+    saveTasks(allItems);
     inputElement.value = "";
   }
 });
